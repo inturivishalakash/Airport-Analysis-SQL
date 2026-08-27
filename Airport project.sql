@@ -1,0 +1,54 @@
+create database Flight_Analysis;
+use Flight_Analysis;
+
+create table Airline (
+	AIRLINE_ID INT primary KEY,
+    UNIQUE_CARRIER varchar(10),
+    UNIQUE_CARRIER_NAME varchar(100),
+    UNIQUE_CARRIER_ENTRY varchar(10)
+    );
+    
+create table Airport (
+	AIRPORT_ID INT primary KEY,
+    AIRPORT_SEQ_ID INT,
+    CITY_MARKET_ID int,
+    AIRPORT_CODE varchar(10),
+    CITY_NAME varchar(100),
+    STATE_ABR char(2),
+    STATE_FIPS INT,
+    STATE_NM varchar(100),
+    WAC int
+);
+    
+CREATE TABLE Flight (
+    FLIGHT_ID INT AUTO_INCREMENT PRIMARY KEY,
+    AIRLINE_ID INT,
+    ORIGIN_AIRPORT_ID INT,
+    DEST_AIRPORT_ID INT,
+    DISTANCE FLOAT,
+    DISTANCE_GROUP INT,
+    YEAR INT,
+    QUARTER INT,
+    MONTH INT,
+    CLASS CHAR(1),
+    FOREIGN KEY (AIRLINE_ID) REFERENCES Airline(AIRLINE_ID),
+    FOREIGN KEY (ORIGIN_AIRPORT_ID) REFERENCES Airport(AIRPORT_ID),
+    FOREIGN KEY (DEST_AIRPORT_ID) REFERENCES Airport(AIRPORT_ID)
+);
+    
+CREATE TABLE FlightMetrics (
+    FLIGHT_ID INT,
+    PASSENGERS FLOAT,
+    FREIGHT FLOAT,
+    MAIL FLOAT,
+    FOREIGN KEY (FLIGHT_ID) REFERENCES Flight(FLIGHT_ID)
+);
+
+CREATE TABLE City (
+    CityID INT AUTO_INCREMENT PRIMARY KEY,
+    CityName VARCHAR(100),
+    STATE_ABR CHAR(2),
+    STATE_NM VARCHAR(50),
+    UNIQUE (CityName, STATE_ABR)
+);
+select * from meta_data;
